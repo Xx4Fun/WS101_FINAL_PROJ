@@ -1,0 +1,175 @@
+﻿@import url('index.css');
+#rhu-leaflet-map {
+    position: relative;
+    height: 32rem;
+    min-height: 24rem;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: grab;
+}
+#rhu-leaflet-map:active {
+    cursor: grabbing;
+}
+@media (min-width: 1024px) {
+    #rhu-leaflet-map {
+        height: 36rem;
+    }
+}
+#rhu-leaflet-map.leaflet-container {
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+}
+#rhu-leaflet-map .leaflet-pane,
+#rhu-leaflet-map .leaflet-map-pane,
+#rhu-leaflet-map .leaflet-tile-pane,
+#rhu-leaflet-map .leaflet-overlay-pane,
+#rhu-leaflet-map .leaflet-shadow-pane,
+#rhu-leaflet-map .leaflet-marker-pane,
+#rhu-leaflet-map .leaflet-tooltip-pane,
+#rhu-leaflet-map .leaflet-popup-pane {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+#rhu-leaflet-map .leaflet-tile,
+#rhu-leaflet-map .leaflet-marker-icon,
+#rhu-leaflet-map .leaflet-marker-shadow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none !important;
+    max-height: none !important;
+}
+#rhu-leaflet-map .leaflet-control-container .leaflet-top,
+#rhu-leaflet-map .leaflet-control-container .leaflet-bottom {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none;
+}
+#rhu-leaflet-map .leaflet-control {
+    pointer-events: auto;
+}
+.rhu-person-marker {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+.rhu-person-marker:active {
+    cursor: grabbing;
+}
+.rhu-person-marker__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgba(13, 148, 136, 0.18);
+    border: 2px solid rgba(13, 148, 136, 0.55);
+    animation: rhuPulse 2.2s ease-out infinite;
+}
+.rhu-person-marker__cone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-left: 26px solid transparent;
+    border-right: 26px solid transparent;
+    border-bottom: 44px solid rgba(13, 148, 136, 0.45);
+    filter: drop-shadow(0 2px 4px rgba(15, 118, 110, 0.35));
+    transform-origin: 50% 100%;
+    transform: translate(-50%, -100%) rotate(var(--rhu-heading, 0deg));
+    transition: transform 0.25s ease-out;
+    pointer-events: none;
+}
+.rhu-person-marker__avatar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.45), 0 0 0 3px #fff;
+    font-size: 16px;
+}
+.rhu-person-marker__hint {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    color: #0f766e;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    pointer-events: none;
+}
+@keyframes rhuPulse {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+#rhu-leaflet-map .leaflet-routing-container {
+    display: none !important;
+}
+#rhu-leaflet-map .leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px !important;
+}
+#rhu-leaflet-map .leaflet-control-zoom a {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 20px;
+    color: #0f766e;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+#rhu-leaflet-map .leaflet-control-zoom a:last-child {
+    border-bottom: none;
+}
+#rhu-leaflet-map .leaflet-control-zoom a:hover {
+    background: #f0fdfa;
+    color: #0d9488;
+}
+#rhu-leaflet-map .leaflet-control-zoom a.leaflet-disabled {
+    color: #cbd5e1;
+    background: #f8fafc;
+}
+#rhu-leaflet-map .leaflet-control-scale-line {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #cbd5e1;
+    border-top: none;
+    color: #0f172a;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 0 0 4px 4px;
+}
+#rhu-leaflet-map .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px 0 0 0;
+}
